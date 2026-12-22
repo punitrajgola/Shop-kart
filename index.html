@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102c55">
+<title>ShopKart — आपका ऑनलाइन बाजार</title>
+<style>
+:root{--navy:#102c55;--gold:#f5b82e;--bg:#f5f7fb;--ink:#172033;--muted:#667085;--line:#e5e9f0}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--navy);color:white;padding:18px max(16px,calc((100% - 1100px)/2));}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px;font-size:25px;font-weight:800}.logo{background:var(--gold);color:var(--navy);padding:8px 10px;border-radius:12px}
+button,a.btn{border:0;border-radius:10px;padding:11px 15px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+.primary{background:var(--gold);color:#172033}.light{background:white;color:var(--navy)}.outline{background:transparent;border:1px solid #b9c5d8;color:white}
+.hero{max-width:1100px;margin:auto;padding:30px 16px 26px}.hero h1{font-size:clamp(27px,5vw,44px);margin:0 0 8px}.hero p{color:#d9e4f5;margin:0 0 18px}
+.search{display:flex;gap:8px;max-width:620px}.search input{flex:1;min-width:0;padding:13px;border:0;border-radius:10px;font-size:16px}
+main{max-width:1100px;margin:22px auto;padding:0 16px}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h2{font-size:22px;margin:18px 0 12px}.cats{display:flex;gap:8px;overflow:auto;padding:4px 0 12px}.cat{background:white;border:1px solid var(--line);color:var(--ink);white-space:nowrap}.cat.active{background:var(--navy);color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:14px}.card{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden}.photo{height:125px;display:grid;place-items:center;background:#eef2f8;font-size:48px}.details{padding:12px}.details h3{font-size:16px;margin:0 0 5px}.muted{color:var(--muted);font-size:13px}.price{font-weight:800;color:#087443;margin:8px 0}.card button{width:100%;background:var(--navy);color:white}
+.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:16px;margin:20px 0}.panel p{color:var(--muted);margin-top:5px}
+input,select{width:100%;padding:12px;border:1px solid #ccd4e0;border-radius:9px;font:inherit;margin:5px 0 12px}
+label{font-size:14px;font-weight:700}.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
+.cartline{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0}
+footer{text-align:center;color:var(--muted);padding:25px 16px;font-size:13px}
+.notice{background:#fff7df;border:1px solid #f2d27a;border-radius:10px;padding:12px;color:#654b08;font-size:13px}
+@media(min-width:700px){.hero{padding-top:48px;padding-bottom:42px}.photo{height:155px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div class="brand"><span class="logo">🛍</span> ShopKart</div><button class="light" onclick="showCart()">🛒 Cart <span id="cartCount">0</span></button></div>
+ <section class="hero"><h1>हर दुकान, अब ऑनलाइन!</h1><p>अपने शहर की दुकानों से पसंदीदा सामान खोजें।</p>
+  <div class="search"><input id="search" placeholder="प्रोडक्ट खोजें..." oninput="renderProducts()"><button class="primary" onclick="renderProducts()">खोजें</button></div>
+ </section>
+</header>
+<main>
+ <div class="sectionhead"><h2>कैटेगरी</h2><span class="muted">ShopKart Marketplace</span></div>
+ <div class="cats" id="cats"></div>
+ <div class="sectionhead"><h2>लोकप्रिय प्रोडक्ट</h2><span class="muted">डेमो प्रोडक्ट</span></div>
+ <div class="grid" id="products"></div>
+ <section class="panel" id="seller">
+  <h2>🏪 दुकानदार हैं? अपनी दुकान जोड़ें</h2>
+  <p>अपनी दुकान की जानकारी भरकर ShopKart पर शुरुआत करें।</p>
+  <div class="notice">यह शुरुआती डेमो है। अभी फॉर्म की जानकारी इसी ब्राउज़र में सेव होती है; यह लाइव रजिस्ट्रेशन या वास्तविक ऑर्डर सिस्टम नहीं है।</div>
+  <form id="sellerForm">
+   <div class="formgrid">
+    <div><label>दुकान का नाम</label><input required id="shopName" placeholder="जैसे राज किराना स्टोर"></div>
+    <div><label>मालिक का नाम</label><input required id="ownerName" placeholder="आपका नाम"></div>
+    <div><label>मोबाइल नंबर</label><input required id="mobile" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10 अंकों का नंबर"></div>
+    <div><label>बिजनेस कैटेगरी</label><select id="businessType"><option>किराना</option><option>फैशन</option><option>इलेक्ट्रॉनिक्स</option><option>रेस्टोरेंट</option><option>मोबाइल शॉप</option><option>अन्य</option></select></div>
+    <div><label>शहर</label><input required id="city" placeholder="शहर / जिला"></div>
+   </div>
+   <button class="primary" type="submit">डेमो रजिस्ट्रेशन सेव करें</button>
+  </form><p id="sellerResult" class="muted"></p>
+ </section>
+ <section class="panel">
+  <h2>🧾 डेमो कार्ट</h2><div id="cartItems" class="muted">अभी कार्ट खाली है।</div><button class="primary" onclick="showCart()">कार्ट देखें</button>
+ </section>
+</main>
+<footer>ShopKart © 2026 · आपका अपना ऑनलाइन बाजार</footer>
+<script>
+const categories=['सभी','किराना','फैशन','इलेक्ट्रॉनिक्स','होम'];
+const items=[
+ {id:1,name:'बासमती चावल 5kg',cat:'किराना',price:499,emoji:'🍚',shop:'डेमो किराना'},
+ {id:2,name:'मेन्स कैजुअल शर्ट',cat:'फैशन',price:599,emoji:'👕',shop:'डेमो फैशन'},
+ {id:3,name:'ब्लूटूथ हेडफोन',cat:'इलेक्ट्रॉनिक्स',price:899,emoji:'🎧',shop:'डेमो इलेक्ट्रॉनिक्स'},
+ {id:4,name:'टेबल लैंप',cat:'होम',price:399,emoji:'💡',shop:'डेमो होम'},
+ {id:5,name:'कुकिंग ऑयल 1L',cat:'किराना',price:145,emoji:'🫗',shop:'डेमो किराना'},
+ {id:6,name:'स्पोर्ट्स शूज',cat:'फैशन',price:999,emoji:'👟',shop:'डेमो फैशन'}
+];
+let active='सभी',cart=JSON.parse(localStorage.getItem('sk_cart')||'[]');
+function renderCats(){document.getElementById('cats').innerHTML=categories.map(c=>`<button class="cat ${c===active?'active':''}" onclick="active='${c}';renderCats();renderProducts()">${c}</button>`).join('')}
+function renderProducts(){let q=document.getElementById('search').value.toLowerCase();let list=items.filter(p=>(active==='सभी'||p.cat===active)&&(p.name.toLowerCase().includes(q)||p.shop.toLowerCase().includes(q)));document.getElementById('products').innerHTML=list.length?list.map(p=>`<article class="card"><div class="photo">${p.emoji}</div><div class="details"><h3>${p.name}</h3><div class="muted">${p.shop} · ${p.cat}</div><div class="price">₹${p.price}</div><button onclick="addCart(${p.id})">कार्ट में जोड़ें</button></div></article>`).join(''):'<p>कोई प्रोडक्ट नहीं मिला।</p>'}
+function addCart(id){cart.push(id);localStorage.setItem('sk_cart',JSON.stringify(cart));updateCart();alert('प्रोडक्ट कार्ट में जुड़ गया।')}
+function updateCart(){document.getElementById('cartCount').textContent=cart.length}
+function showCart(){let counts={};cart.forEach(id=>counts[id]=(counts[id]||0)+1);let rows=Object.entries(counts).map(([id,n])=>{let p=items.find(x=>x.id==id);return `<div class="cartline"><span>${p.name} × ${n}</span><b>₹${p.price*n}</b></div>`}).join('');let total=cart.reduce((s,id)=>s+items.find(p=>p.id===id).price,0);document.getElementById('cartItems').innerHTML=rows?rows+`<p><b>कुल: ₹${total}</b></p>`:'अभी कार्ट खाली है।';document.getElementById('cartItems').scrollIntoView({behavior:'smooth',block:'center'})}
+document.getElementById('sellerForm').addEventListener('submit',e=>{e.preventDefault();let data={shop:shopName.value,owner:ownerName.value,mobile:mobile.value,type:businessType.value,city:city.value};localStorage.setItem('sk_seller',JSON.stringify(data));sellerResult.textContent='डेमो जानकारी इस ब्राउज़र में सेव हो गई: '+data.shop+' ('+data.city+')';});
+renderCats();renderProducts();updateCart();
+</script>
+</body></html>
